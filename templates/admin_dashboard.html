@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}Admin — FraudLoanAI{% endblock %}
+
+{% block content %}
+<div class="admin-container">
+
+  <!-- Header -->
+  <div class="admin-header">
+    <div>
+      <h2>Admin Dashboard</h2>
+      <p class="muted small">Overview of system activity and risk alerts</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h4>Total Users</h4>
+      <div class="stat-value">{{ users }}</div>
+    </div>
+
+    <div class="stat-card">
+      <h4>URL Checks</h4>
+      <div class="stat-value">{{ url_checks }}</div>
+    </div>
+
+    <div class="stat-card">
+      <h4>Device Logs</h4>
+      <div class="stat-value">{{ devices }}</div>
+    </div>
+  </div>
+
+  <!-- Alerts Table -->
+  <div class="card alerts-card">
+    <h3>Recent Alerts</h3>
+
+    <div class="table-wrapper">
+      <table class="alerts-table">
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>User ID</th>
+            <th>Module</th>
+            <th>Risk Score</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in alerts %}
+          <tr>
+            <td>{{ a.created_on.strftime('%Y-%m-%d %H:%M') if a.created_on else '' }}</td>
+            <td>{{ a.user_id }}</td>
+            <td>
+              <span class="badge">{{ a.module }}</span>
+            </td>
+            <td>
+              <span class="risk">{{ '%.4f'|format(a.risk_score) }}</span>
+            </td>
+            <td class="muted small">{{ a.description }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5" class="muted center">No alerts generated yet</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- UI Styles -->
+<style>
+.admin-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.alerts-card {
+  margin-top: 10px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+
+.alerts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.alerts-table th {
+  background: #f5f7fa;
+  font-size: 13px;
+  text-align: left;
+  padding: 10px;
+}
+
+.alerts-table td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+
+.alerts-table tr:hover {
+  background: #fafafa;
+}
+
+.badge {
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.risk {
+  font-weight: 600;
+  color: #dc2626;
+}
+
+.center {
+  text-align: center;
+}
+</style>
+{% endblock %}

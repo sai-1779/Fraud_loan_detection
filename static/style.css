@@ -1,0 +1,21 @@
+/* Save as static/style.css — light, modern */
+:root{
+  --bg:#f7fafc;
+  --card:#ffffff;
+  --accent:#0b5cff;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;background:var(--bg);color:#0f1724;margin:0;padding:0}
+header{background:var(--card);border-bottom:1px solid #e6eef6;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.container{max-width:980px;margin:28px auto;padding:0 16px}
+.card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 18px rgba(15,23,36,0.04);margin-bottom:16px}
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;border:none;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+a{color:var(--accent)}
+label{display:block;margin-top:8px;font-weight:600}
+input,select,textarea{width:100%;padding:10px;border:1px solid #e6edf3;border-radius:8px;margin-top:6px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #eef3f8;text-align:left}
+.muted{color:var(--muted)}
+.small{font-size:0.9rem}

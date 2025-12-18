@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Loan URL Check — FraudLoanAI{% endblock %}
+{% block content %}
+<div class="card" style="max-width:800px;margin:auto">
+  <h2>Loan URL Fraud Detection</h2>
+  <p class="muted">Paste the loan portal URL you want to verify. The system will analyze domain features and ML model output.</p>
+  <form method="POST" action="{{ url_for('url.check_url') }}">
+    <label>Loan URL</label>
+    <input name="loan_url" type="url" placeholder="https://example-loan.com/apply" required>
+    <button type="submit" class="btn" style="margin-top:8px">Analyze URL</button>
+  </form>
+  <hr style="margin:18px 0">
+  <p class="muted small">Tip: you can omit the protocol — both http/https are supported.</p>
+</div>
+{% endblock %}

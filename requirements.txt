@@ -1,0 +1,19 @@
+Flask==2.3.2
+Flask-SQLAlchemy==3.0.3
+Flask-Login==0.6.2
+mysql-connector-python==8.1.0
+pandas==2.1.2
+numpy==1.26.0
+scikit-learn==1.3.0
+xgboost==2.0.2
+pillow==10.0.0
+opencv-python==4.8.0
+face_recognition==1.3.0    # requires dlib build
+dlib==19.24.0
+pytesseract==0.3.11
+tensorflow==2.12.0        # for forgery CNN
+keras==2.12.0
+imutils==0.6.4
+user-agents==2.2.0
+python-dotenv==1.0.0
+joblib==1.3.2

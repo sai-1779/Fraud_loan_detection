@@ -1,0 +1,94 @@
+CREATE DATABASE fraud_loan;
+
+USE fraud_loan;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    NAME VARCHAR(120),
+    email VARCHAR(120) UNIQUE NOT NULL,
+    PASSWORD VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    aadhar_number VARCHAR(50),
+    pan_number VARCHAR(50),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE url_checks (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    url TEXT NOT NULL,
+    prediction VARCHAR(20),
+    score FLOAT,
+    checked_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE device_logs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    ip VARCHAR(50),
+    user_agent TEXT,
+    fingerprint TEXT,
+    TIMESTAMP TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE fraud_alerts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    module VARCHAR(100),
+    description TEXT,
+    risk_score FLOAT,
+    created_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE income_verification (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    file_path TEXT,
+    result VARCHAR(50),
+    score FLOAT,
+    uploaded_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE face_reference (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNIQUE,
+    embedding LONGBLOB,
+    updated_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE credit_risk (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    age INT,
+    income FLOAT,
+    debt FLOAT,
+    num_loans INT,
+    risk_probability FLOAT,
+    risk_label VARCHAR(20),
+    predicted_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE kyc_documents (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    file_path TEXT,
+    extracted_text LONGTEXT,
+    uploaded_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE risk_scores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    url_risk FLOAT,
+    device_risk FLOAT,
+    credit_risk FLOAT,
+    forgery_risk FLOAT,
+    final_risk_score FLOAT,
+    evaluated_on TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE admin_users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) UNIQUE NOT NULL,
+    PASSWORD VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

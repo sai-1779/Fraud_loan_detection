@@ -1,0 +1,770 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — FraudLoanAI{% endblock %}
+
+{% block content %}
+<style>
+  .compact-dashboard {
+    max-height: calc(100vh - 200px);
+    overflow-y: auto;
+    padding-right: 10px;
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    height: 100%;
+  }
+
+  /* User Header */
+  .user-header {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #4361ee, #3a56d4);
+    border-radius: 20px;
+    padding: 28px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(67, 97, 238, 0.2);
+  }
+
+  .user-info h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .user-info p {
+    opacity: 0.9;
+    font-size: 14px;
+  }
+
+  .user-stats {
+    display: flex;
+    gap: 32px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 32px;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    opacity: 0.8;
+    font-weight: 500;
+  }
+
+  /* Quick Tools */
+  .tools-section {
+    grid-column: 1 / -1;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-title::before {
+    content: '';
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(to bottom, var(--primary), var(--secondary));
+    border-radius: 2px;
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+
+  .tool-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid var(--gray-200);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 140px;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px rgba(67, 97, 238, 0.15);
+  }
+
+  .tool-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 16px;
+    color: white;
+  }
+
+  .tool-1 { background: linear-gradient(135deg, #4361ee, #3a56d4); }
+  .tool-2 { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+  .tool-3 { background: linear-gradient(135deg, #10b981, #059669); }
+  .tool-4 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  .tool-5 { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+  .tool-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .tool-desc {
+    font-size: 11px;
+    color: var(--gray-600);
+    line-height: 1.4;
+  }
+
+  /* Status Cards */
+  .status-cards {
+    grid-column: 1;
+  }
+
+  .status-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .status-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border-left: 4px solid;
+  }
+
+  .status-1 { border-left-color: #4361ee; }
+  .status-2 { border-left-color: #06b6d4; }
+  .status-3 { border-left-color: #10b981; }
+  .status-4 { border-left-color: #f59e0b; }
+
+  .status-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .status-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+  }
+
+  .icon-1 { background: #4361ee; }
+  .icon-2 { background: #06b6d4; }
+  .icon-3 { background: #10b981; }
+  .icon-4 { background: #f59e0b; }
+
+  .status-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .status-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .status-label {
+    font-size: 12px;
+    color: var(--gray-600);
+  }
+
+  /* Activity Panel */
+  .activity-panel {
+    grid-column: 2;
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .activity-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 300px;
+    padding-right: 8px;
+  }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--gray-100);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+
+  .activity-item:hover {
+    background: var(--gray-200);
+    transform: translateX(3px);
+  }
+
+  .activity-icon {
+    width: 36px;
+    height: 36px;
+    background: white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .activity-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .activity-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .activity-time {
+    font-size: 11px;
+    color: var(--gray-500);
+  }
+
+  /* Quick Actions */
+  .quick-actions {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #f8faff, #f0f4ff);
+    border-radius: 16px;
+    padding: 24px;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .action-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--gray-200);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .action-item:hover {
+    border-color: var(--primary);
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
+  }
+
+  .action-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: var(--primary);
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .action-content h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .action-content p {
+    font-size: 11px;
+    color: var(--gray-600);
+  }
+
+  /* Risk Indicator */
+  .risk-indicator {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 2px solid var(--gray-200);
+  }
+
+  .risk-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #10b981 0% 70%,
+      #f59e0b 70% 85%,
+      #ef4444 85% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .risk-circle::before {
+    content: '';
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+  }
+
+  .risk-value {
+    position: relative;
+    z-index: 2;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--dark);
+  }
+
+  .risk-info {
+    flex: 1;
+  }
+
+  .risk-info h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .risk-info p {
+    font-size: 13px;
+    color: var(--gray-600);
+    margin-bottom: 16px;
+  }
+
+  .risk-stats {
+    display: flex;
+    gap: 24px;
+  }
+
+  .risk-stat h4 {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
+  }
+
+  .risk-stat p {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 1200px) {
+    .tools-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .actions-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    
+    .tools-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .status-cards,
+    .activity-panel {
+      grid-column: 1;
+    }
+    
+    .user-header {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+    
+    .user-stats {
+      width: 100%;
+      justify-content: space-around;
+    }
+    
+    .risk-indicator {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .risk-stats {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .actions-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .user-stats {
+      flex-direction: column;
+      gap: 16px;
+    }
+  }
+
+  /* Scrollbar Styling */
+  .compact-dashboard::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .compact-dashboard::-webkit-scrollbar-track {
+    background: var(--gray-100);
+    border-radius: 4px;
+  }
+
+  .compact-dashboard::-webkit-scrollbar-thumb {
+    background: var(--gray-300);
+    border-radius: 4px;
+  }
+
+  .compact-dashboard::-webkit-scrollbar-thumb:hover {
+    background: var(--gray-400);
+  }
+
+  /* Animation */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .dashboard-grid > * {
+    animation: fadeIn 0.5s ease-out forwards;
+    opacity: 0;
+  }
+
+  .user-header { animation-delay: 0.1s; }
+  .tools-section { animation-delay: 0.2s; }
+  .status-cards { animation-delay: 0.3s; }
+  .activity-panel { animation-delay: 0.4s; }
+  .quick-actions { animation-delay: 0.5s; }
+  .risk-indicator { animation-delay: 0.6s; }
+</style>
+
+<div class="compact-dashboard">
+  <div class="dashboard-grid">
+    <!-- User Header -->
+    <div class="user-header">
+      <div class="user-info">
+        <h1>Welcome back, {{ session.email.split('@')[0] }}</h1>
+        <p>Your fraud detection command center</p>
+      </div>
+      <div class="user-stats">
+        <div class="stat">
+          <span class="stat-value">12</span>
+          <span class="stat-label">Checks Today</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">2.1s</span>
+          <span class="stat-label">Avg Response</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">99.7%</span>
+          <span class="stat-label">Accuracy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Tools -->
+    <div class="tools-section">
+      <h2 class="section-title">Quick Tools</h2>
+      <div class="tools-grid">
+        <div class="tool-card" onclick="window.location='{{ url_for('url.check_url') }}'">
+          <div class="tool-icon tool-1">🔗</div>
+          <div class="tool-title">URL Check</div>
+          <div class="tool-desc">Analyze loan URLs for fraud</div>
+        </div>
+        <div class="tool-card" onclick="window.location='{{ url_for('kyc.upload_kyc') }}'">
+          <div class="tool-icon tool-2">🪪</div>
+          <div class="tool-title">Upload KYC</div>
+          <div class="tool-desc">Verify identity documents</div>
+        </div>
+        <div class="tool-card" onclick="window.location='{{ url_for('face.upload_reference') }}'">
+          <div class="tool-icon tool-3">👤</div>
+          <div class="tool-title">Face Verify</div>
+          <div class="tool-desc">Match photos & detect liveness</div>
+        </div>
+        <div class="tool-card" onclick="window.location='{{ url_for('credit.credit_predict') }}'">
+          <div class="tool-icon tool-4">📊</div>
+          <div class="tool-title">Credit Analysis</div>
+          <div class="tool-desc">Predict borrower risk levels</div>
+        </div>
+        <div class="tool-card" onclick="window.location='{{ url_for('forgery.upload_income') }}'">
+          <div class="tool-icon tool-5">📝</div>
+          <div class="tool-title">Income Proof</div>
+          <div class="tool-desc">Detect forged documents</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Cards -->
+    <div class="status-cards">
+      <h2 class="section-title">System Status</h2>
+      <div class="status-grid">
+        <div class="status-card status-1">
+          <div class="status-header">
+            <div class="status-icon icon-1">✓</div>
+            <div class="status-title">URL Scanner</div>
+          </div>
+          <div class="status-value">98.5%</div>
+          <div class="status-label">Detection Rate</div>
+        </div>
+        <div class="status-card status-2">
+          <div class="status-header">
+            <div class="status-icon icon-2">✓</div>
+            <div class="status-title">OCR Processing</div>
+          </div>
+          <div class="status-value">94.2%</div>
+          <div class="status-label">Accuracy</div>
+        </div>
+        <div class="status-card status-3">
+          <div class="status-header">
+            <div class="status-icon icon-3">✓</div>
+            <div class="status-title">Face Match</div>
+          </div>
+          <div class="status-value">96.8%</div>
+          <div class="status-label">Success Rate</div>
+        </div>
+        <div class="status-card status-4">
+          <div class="status-header">
+            <div class="status-icon icon-4">✓</div>
+            <div class="status-title">AI Models</div>
+          </div>
+          <div class="status-value">99.1%</div>
+          <div class="status-label">Online & Ready</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Panel -->
+    <div class="activity-panel">
+      <div class="activity-header">
+        <h2 class="section-title" style="margin: 0;">Recent Activity</h2>
+        <span style="font-size: 12px; color: var(--gray-500);">Today</span>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-icon">🔗</div>
+          <div class="activity-content">
+            <div class="activity-title">URL Check: quickloan.com</div>
+            <div class="activity-time">10:24 AM • Low Risk</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">🪪</div>
+          <div class="activity-content">
+            <div class="activity-title">PAN Card Verified</div>
+            <div class="activity-time">09:42 AM • 98% Match</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">👤</div>
+          <div class="activity-content">
+            <div class="activity-title">Face Verification Complete</div>
+            <div class="activity-time">09:15 AM • 97% Score</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">📊</div>
+          <div class="activity-content">
+            <div class="activity-title">Credit Risk Analysis Run</div>
+            <div class="activity-time">Yesterday • Medium Risk</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon">📝</div>
+          <div class="activity-content">
+            <div class="activity-title">Income Document Uploaded</div>
+            <div class="activity-time">Yesterday • Authentic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h2 class="section-title">Quick Actions</h2>
+      <div class="actions-grid">
+        <div class="action-item" onclick="window.location='{{ url_for('url.check_url') }}'">
+          <div class="action-icon">🔗</div>
+          <div class="action-content">
+            <h4>Check New URL</h4>
+            <p>Paste and analyze loan portal</p>
+          </div>
+        </div>
+        <div class="action-item" onclick="window.location='{{ url_for('kyc.upload_kyc') }}'">
+          <div class="action-icon">📄</div>
+          <div class="action-content">
+            <h4>Upload Documents</h4>
+            <p>Add KYC for verification</p>
+          </div>
+        </div>
+        <div class="action-item" onclick="window.location='{{ url_for('face.upload_reference') }}'">
+          <div class="action-icon">📸</div>
+          <div class="action-content">
+            <h4>Take Selfie</h4>
+            <p>Verify identity with photo</p>
+          </div>
+        </div>
+        <div class="action-item" onclick="window.open('/admin', '_blank')">
+          <div class="action-icon">⚙️</div>
+          <div class="action-content">
+            <h4>Admin Panel</h4>
+            <p>View analytics & settings</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Risk Indicator -->
+    <div class="risk-indicator">
+      <div class="risk-circle">
+        <div class="risk-value">24</div>
+      </div>
+      <div class="risk-info">
+        <h3>Your Risk Score: Low</h3>
+        <p>Your overall fraud risk is well below average. Keep up the good work!</p>
+        <div class="risk-stats">
+          <div class="risk-stat">
+            <h4>URL Safety</h4>
+            <p>100%</p>
+          </div>
+          <div class="risk-stat">
+            <h4>ID Verified</h4>
+            <p>87%</p>
+          </div>
+          <div class="risk-stat">
+            <h4>Face Match</h4>
+            <p>94%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Animate counters on load
+  document.addEventListener('DOMContentLoaded', function() {
+    // Animate stat counters
+    const stats = document.querySelectorAll('.stat-value');
+    stats.forEach(stat => {
+      const target = parseInt(stat.textContent);
+      if (!isNaN(target)) {
+        animateCounter(stat, target);
+      }
+    });
+
+    // Add click effects
+    const clickableCards = document.querySelectorAll('.tool-card, .action-item');
+    clickableCards.forEach(card => {
+      card.addEventListener('click', function() {
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 150);
+      });
+    });
+  });
+
+  // Counter animation function
+  function animateCounter(element, target) {
+    let current = 0;
+    const increment = target / 30;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        element.textContent = target % 1 === 0 ? target : target.toFixed(1);
+        clearInterval(timer);
+      } else {
+        element.textContent = target % 1 === 0 ? Math.floor(current) : current.toFixed(1);
+      }
+    }, 30);
+  }
+</script>
+{% endblock %}
