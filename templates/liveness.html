@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>👤 Webcam Liveness Verification</h2>
+<p id="instruction">Please blink your eyes</p>
+
+<video id="video" width="400" autoplay></video>
+<canvas id="canvas" width="400" height="300" style="display:none;"></canvas>
+
+<br>
+<button onclick="capture()" class="btn">Capture Selfie</button>
+
+<form id="uploadForm" method="POST" action="{{ url_for('liveness.verify') }}">
+    <input type="hidden" name="image" id="imageInput">
+</form>
+
+<script>
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const imageInput = document.getElementById("imageInput");
+const instruction = document.getElementById("instruction");
+
+// Start webcam
+navigator.mediaDevices.getUserMedia({ video: true })
+.then(stream => video.srcObject = stream);
+
+// Simple guidance (demo liveness)
+setTimeout(() => instruction.innerText = "Turn your head LEFT or RIGHT", 3000);
+setTimeout(() => instruction.innerText = "Click Capture to finish", 6000);
+
+function capture() {
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const imgData = canvas.toDataURL("image/png");
+    imageInput.value = imgData;
+    document.getElementById("uploadForm").submit();
+}
+</script>
+
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

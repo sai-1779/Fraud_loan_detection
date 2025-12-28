@@ -1,0 +1,49 @@
+<h2>Admin Panel – User Management</h2>
+<form method="POST"
+      action="{{ url_for('admin.make_admin', user_id=user.id) }}"
+      onsubmit="return confirm('Are you sure you want to make this user an admin?');">
+  <button class="btn btn-warning btn-sm">
+    Make Admin
+  </button>
+</form>
+<a href="{{ url_for('admin.admin_audit') }}" class="btn btn-secondary">
+  View Audit Logs
+</a>
+
+
+
+<table class="table">
+  <tr>
+    <th>Email</th>
+    <th>Role</th>
+    <th>Action</th>
+  </tr>
+
+  {% for user in users %}
+  <tr>
+    <td>{{ user.email }}</td>
+    <td>
+      {% if user.is_admin %}
+        <span class="badge bg-success">Admin</span>
+      {% else %}
+        <span class="badge bg-secondary">User</span>
+      {% endif %}
+    </td>
+
+    <td>
+      {% if user.is_admin and user.id != session.user_id %}
+        <form method="POST" action="{{ url_for('admin.remove_admin', user_id=user.id) }}">
+          <button class="btn btn-danger btn-sm">Remove Admin</button>
+        </form>
+      {% elif not user.is_admin %}
+        <form method="POST" action="{{ url_for('admin.make_admin', user_id=user.id) }}">
+          <button class="btn btn-primary btn-sm">Make Admin</button>
+        </form>
+      {% else %}
+        <span class="text-muted">Current Admin</span>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

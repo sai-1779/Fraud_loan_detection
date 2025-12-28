@@ -1,0 +1,30 @@
+/* ===== GLOBAL BUTTON SIZE REDUCTION ===== */
+
+button,
+.btn,
+a.btn {
+    padding: 8px 14px !important;   /* ⬅ reduced padding */
+    font-size: 13px !important;     /* ⬅ smaller text */
+    border-radius: 6px !important;  /* ⬅ slightly tighter corners */
+}
+
+/* Icon buttons */
+button i,
+.btn i {
+    font-size: 14px;
+}
+
+/* Navbar buttons (logout etc.) */
+.logout {
+    padding: 6px 12px !important;
+    font-size: 12px !important;
+}
+
+/* Dashboard cards acting as buttons */
+.card {
+    padding: 14px !important;
+}
+.green  { border-left: 6px solid #28a745; }
+.orange { border-left: 6px solid #fd7e14; }
+.red    { border-left: 6px solid #dc3545; }
+.purple { border-left: 6px solid #6f42c1; }

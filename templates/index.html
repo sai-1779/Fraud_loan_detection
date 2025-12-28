@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fraud Loan Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Fraud Loan Detection System</h1>
+        <p>AI-based Risk Assessment for Online Loans</p>
+    </header>
+
+    <section class="card">
+        <h2>Loan Application</h2>
+
+        <form method="post" action="/predict">
+            <label>Income:</label>
+            <input type="number" name="income" required>
+
+            <label>Loan Amount:</label>
+            <input type="number" name="loan_amount" required>
+
+            <label>Credit Score:</label>
+            <input type="number" name="credit_score" required>
+
+            <button type="submit">Check Fraud Risk</button>
+        </form>
+    </section>
+
+</body>
+</html>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

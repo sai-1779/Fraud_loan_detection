@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin Audit Logs</h2>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Action</th>
+    <th>Performed By</th>
+    <th>Target User</th>
+    <th>Time</th>
+  </tr>
+
+  {% for log in logs %}
+  <tr>
+    <td>{{ log.action }}</td>
+    <td>{{ log.performed_by }}</td>
+    <td>{{ log.target_user }}</td>
+    <td>{{ log.timestamp }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<a href="{{ url_for('admin.admin_home') }}">⬅ Back</a>
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

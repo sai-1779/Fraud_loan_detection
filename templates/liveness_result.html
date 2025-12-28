@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>✅ Liveness Verification Result</h2>
+
+<p><strong>Risk Score:</strong> {{ risk }} / 100</p>
+<p>{{ reason }}</p>
+
+{% if image_path %}
+<img src="/{{ image_path }}" width="300">
+{% endif %}
+
+<br><br>
+<a href="{{ url_for('auth.dashboard') }}" class="btn">⬅ Back to Dashboard</a>
+
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

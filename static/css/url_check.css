@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 450px;
+    margin: 70px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+h1 {
+    color: #243b55;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: #243b55;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #141e30;
+}
+
+/* RESULT BOX */
+.result-box {
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+/* RISK COLORS */
+.success {
+    background: #e6fffa;
+    border: 2px solid #0f5132;
+    color: #0f5132;
+}
+
+.warning {
+    background: #fff3cd;
+    border: 2px solid #664d03;
+    color: #664d03;
+}
+
+.danger {
+    background: #f8d7da;
+    border: 2px solid #842029;
+    color: #842029;
+}
+
+.score {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.message {
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}

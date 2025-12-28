@@ -163,3 +163,66 @@
 }
 </style>
 {% endblock %}
+{% extends "base.html" %}
+{% block title %}Admin Fraud Dashboard{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:900px;margin:auto">
+
+  <h2>🛡 Admin Fraud Monitoring</h2>
+  <a href="{{ url_for('admin.risk_scores') }}" class="btn btn-warning">
+    📊 View Risk Scores
+</a>
+
+
+  <table class="table">
+    <tr>
+      <th>Risk Component</th>
+      <th>Score</th>
+    </tr>
+    <tr>
+      <td>URL Risk</td>
+      <td>{{ url_risk }}/100</td>
+    </tr>
+    <tr>
+      <td>KYC Risk</td>
+      <td>{{ kyc_risk }}/100</td>
+    </tr>
+    <tr>
+      <td><strong>Final Risk</strong></td>
+      <td><strong>{{ final_risk }}/100</strong></td>
+    </tr>
+  </table>
+
+  <div class="decision-box">
+    <h3>Decision: {{ decision }}</h3>
+  </div>
+
+  <a href="{{ url_for('auth.dashboard') }}" class="btn btn-secondary">
+    ⬅ Back to User Dashboard
+  </a>
+</div>
+
+<style>
+.table {
+  width:100%;
+  border-collapse:collapse;
+}
+.table th, .table td {
+  border:1px solid #ddd;
+  padding:10px;
+}
+.table th {
+  background:#f4f6f8;
+}
+.decision-box {
+  margin:20px 0;
+  padding:15px;
+  background:#222;
+  color:#fff;
+  text-align:center;
+  border-radius:8px;
+}
+</style>
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Admin Risk Scores{% endblock %}
+
+{% block content %}
+<h2>📊 User Risk Scores</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>User Email</th>
+            <th>URL Risk</th>
+            <th>KYC Risk</th>
+            <th>Credit Risk</th>
+            <th>Forged Doc Risk</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for a in audits %}
+        <tr>
+            <td>{{ a.user_email }}</td>
+            <td>{{ a.url_risk }} / 100</td>
+            <td>{{ a.kyc_risk }} / 100</td>
+            <td>{{ a.credit_risk }} / 100</td>
+            <td>{{ a.forgery_risk }} / 100</td>
+            <td>{{ a.created_at.strftime("%d-%m-%Y %H:%M") }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ url_for('admin.dashboard') }}" class="btn btn-primary">
+    ⬅ Back to Admin Dashboard
+</a>
+{% endblock %}

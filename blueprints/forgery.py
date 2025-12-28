@@ -1,26 +1,57 @@
-from flask import Blueprint, render_template, request, current_app, session
-from werkzeug.utils import secure_filename
+from flask import Blueprint, render_template, request, session, redirect, url_for
 import os
-from tensorflow.keras.models import load_model
-from PIL import Image
-import numpy as np
+from werkzeug.utils import secure_filename
+from utils.forgery_utils import analyze_document_forgery
 
-forgery_bp = Blueprint('forgery', __name__)
+forgery_bp = Blueprint("forgery", __name__)
 
-@forgery_bp.route('/upload_income', methods=['GET','POST'])
-def upload_income():
-    if 'user_id' not in session:
-        return redirect('/register')
-    if request.method == 'POST':
-        f = request.files['income_img']
-        path = os.path.join(current_app.config['UPLOAD_FOLDER'], secure_filename(f.filename))
-        os.makedirs(current_app.config['UPLOAD_FOLDER'], exist_ok=True)
-        f.save(path)
-        model_path = os.path.join(current_app.config['ML_MODELS'],'forgery_cnn.h5')
-        model = load_model(model_path)
-        img = Image.open(path).convert('RGB').resize((224,224))
-        arr = np.array(img)/255.0
-        pred = model.predict(np.expand_dims(arr, axis=0))[0][0]
-        label = "Forged" if pred >= 0.5 else "Genuine"
-        return render_template('upload_income.html', result=label, score=float(pred))
-    return render_template('upload_income.html')
+UPLOAD_FOLDER = "static/uploads/forgery"
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
+
+def allowed_file(filename):
+    return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+
+@forgery_bp.route("/upload_forgery", methods=["GET", "POST"])
+def upload_forgery():
+    if "user_id" not in session:
+        return redirect(url_for("auth.login"))
+
+    if request.method == "GET":
+        return render_template("upload_forgery.html")
+
+    file = request.files.get("document")
+
+    if not file or file.filename == "":
+        session["forgery_risk"] = 90
+        return render_template(
+            "forgery_result.html",
+            risk_score=90,
+            reasons=["No document uploaded"],
+            image_url=""
+        )
+
+    if not allowed_file(file.filename):
+        session["forgery_risk"] = 85
+        return render_template(
+            "forgery_result.html",
+            risk_score=85,
+            reasons=["Invalid file type"],
+            image_url=""
+        )
+
+    os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+    filename = secure_filename(file.filename)
+    path = os.path.join(UPLOAD_FOLDER, filename)
+    file.save(path)
+
+    risk, reasons = analyze_document_forgery(path)
+
+    session["forgery_risk"] = risk
+
+    return render_template(
+        "forgery_result.html",
+        risk_score=risk,
+        reasons=reasons,
+        image_url=url_for("static", filename=f"uploads/forgery/{filename}")
+    )

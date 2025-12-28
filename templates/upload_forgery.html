@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forged Document Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forgery.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Forged Document Detection</h1>
+    <p class="subtitle">Upload loan document to check forgery risk</p>
+
+    <form method="post" enctype="multipart/form-data">
+        <input type="file" name="document" accept=".png,.jpg,.jpeg" required>
+        <button type="submit">Analyze Document</button>
+    </form>
+
+    <a href="{{ url_for('auth.dashboard') }}" class="back">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="max-width:600px;margin:auto">
+  <h2>Credit Risk Prediction</h2>
+
+  <form method="POST" action="{{ url_for('credit.credit_predict') }}">
+
+    <label>Age</label>
+    <input type="number" name="age" required>
+
+    <label>Monthly Income</label>
+    <input type="number" name="income" required>
+
+    <label>Loan Amount</label>
+    <input type="number" name="loan_amount" required>
+
+    <label>Credit Score</label>
+    <input type="number" name="credit_score" required>
+
+    <label>Existing Loans</label>
+    <input type="number" name="existing_loans" required>
+
+    <button type="submit" class="btn">Predict Credit Risk</button>
+  </form>
+</div>
+
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

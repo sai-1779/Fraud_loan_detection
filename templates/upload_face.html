@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Face Match & Liveness Detection</h2>
+    <p>Upload reference ID photo and live selfie</p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Reference Face (ID / Profile)</label>
+        <input type="file" name="reference" required>
+
+        <label>Live Selfie</label>
+        <input type="file" name="selfie" required>
+
+        <button class="btn">Verify Face</button>
+    </form>
+</div>
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

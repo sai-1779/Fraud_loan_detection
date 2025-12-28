@@ -471,15 +471,16 @@
         <div>
           <div class="user-email">{{ session.email }}</div>
         </div>
-        <nav>
-          <a href="{{ url_for('url.check_url') }}" class="nav-link">🔗 URL Check</a>
-          <a href="{{ url_for('kyc.upload_kyc') }}" class="nav-link">🪪 KYC Upload</a>
-          <a href="{{ url_for('face.upload_reference') }}" class="nav-link">👤 Face Verify</a>
-          <a href="{{ url_for('credit.credit_predict') }}" class="nav-link">📊 Credit</a>
-          <a href="{{ url_for('forgery.upload_income') }}" class="nav-link">📝 Income Proof</a>
-          <a href="/admin" class="nav-link">⚙️ Admin</a>
-          <a href="{{ url_for('auth.logout') }}" class="btn btn-danger">Logout</a>
-        </nav>
+        <div class="nav-actions">
+          {% if session.get('user_id') %}
+              <a href="{{ url_for('auth.logout') }}" class="btn btn-outline">Logout</a>
+          {% else %}
+              <a href="{{ url_for('auth.login') }}" class="btn">Login</a>
+              <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Register</a>
+          {% endif %}
+      </div>
+
+
       {% else %}
         <nav>
           <a href="{{ url_for('auth.login') }}" class="btn">Login</a>
@@ -510,4 +511,4 @@
 
   {% block scripts %}{% endblock %}
 </body>
-</html>
+</html><link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

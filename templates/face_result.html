@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>👤 Face Match & Liveness Result</h2>
+
+    <h3>Risk Score: {{ risk_score }} / 100</h3>
+
+    {% if image_path %}
+        <img src="/{{ image_path }}" width="300" style="border-radius:10px;">
+    {% endif %}
+
+    <ul>
+        {% for r in reasons %}
+        <li>{{ r }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('auth.dashboard') }}" class="btn">
+        ⬅ Back to Dashboard
+    </a>
+</div>
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

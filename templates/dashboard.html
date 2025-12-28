@@ -528,10 +528,27 @@
 
 <div class="compact-dashboard">
   <div class="dashboard-grid">
+    {% if session.get("user_role") == "admin" %}
+  <div style="margin-bottom:15px;">
+    <span style="
+      background:#dc3545;
+      color:white;
+      padding:6px 12px;
+      border-radius:20px;
+      font-weight:bold;">
+      👑 ADMIN ACCESS
+    </span>
+  </div>
+{% endif %}
+
     <!-- User Header -->
     <div class="user-header">
       <div class="user-info">
-        <h1>Welcome back, {{ session.email.split('@')[0] }}</h1>
+        <h1>
+          Welcome back,
+          {{ session.get('email', 'User').split('@')[0] }}
+        </h1>
+
         <p>Your fraud detection command center</p>
       </div>
       <div class="user-stats">
@@ -554,32 +571,59 @@
     <div class="tools-section">
       <h2 class="section-title">Quick Tools</h2>
       <div class="tools-grid">
-        <div class="tool-card" onclick="window.location='{{ url_for('url.check_url') }}'">
-          <div class="tool-icon tool-1">🔗</div>
-          <div class="tool-title">URL Check</div>
-          <div class="tool-desc">Analyze loan URLs for fraud</div>
+
+        <!-- Loan URL Check -->
+        <div class="tool-card url-card"
+            onclick="window.location='{{ url_for('url.check_url') }}'">
+          <div class="icon url-icon">🔗</div>
+          <h4>Loan URL Check</h4>
+          <p>Detect fake loan websites</p>
         </div>
-        <div class="tool-card" onclick="window.location='{{ url_for('kyc.upload_kyc') }}'">
-          <div class="tool-icon tool-2">🪪</div>
-          <div class="tool-title">Upload KYC</div>
-          <div class="tool-desc">Verify identity documents</div>
+
+        <!-- KYC Verification -->
+        <div class="tool-card kyc-card"
+            onclick="window.location='{{ url_for('kyc.upload_kyc') }}'">
+          <div class="icon kyc-icon">📄</div>
+          <h4>KYC Verification</h4>
+          <p>Upload Aadhaar / PAN</p>
         </div>
-        <div class="tool-card" onclick="window.location='{{ url_for('face.upload_reference') }}'">
-          <div class="tool-icon tool-3">👤</div>
-          <div class="tool-title">Face Verify</div>
-          <div class="tool-desc">Match photos & detect liveness</div>
+
+        <!-- Credit Score -->
+        <div class="tool-card credit-card"
+            onclick="window.location='{{ url_for('credit.credit_predict') }}'">
+          <div class="icon credit-icon">📊</div>
+          <h4>Credit Score Analysis</h4>
+          <p>ML-based credit risk</p>
         </div>
-        <div class="tool-card" onclick="window.location='{{ url_for('credit.credit_predict') }}'">
-          <div class="tool-icon tool-4">📊</div>
-          <div class="tool-title">Credit Analysis</div>
-          <div class="tool-desc">Predict borrower risk levels</div>
+
+        <!-- Forged Document -->
+        <div class="tool-card forgery-card"
+          onclick="window.location='{{ url_for('forgery.upload_forgery') }}'">
+            <div class="icon forgery-icon">🕵️</div>
+          
+          <h3>Forged Document Detection</h3>
+              <p>Detect tampered or fake loan documents</p>
         </div>
-        <div class="tool-card" onclick="window.location='{{ url_for('forgery.upload_income') }}'">
-          <div class="tool-icon tool-5">📝</div>
-          <div class="tool-title">Income Proof</div>
-          <div class="tool-desc">Detect forged documents</div>
+
+        <!-- Webcam Liveness -->
+        <div class="tool-card live-card"
+            onclick="window.location='{{ url_for('liveness.liveness_page') }}'">
+          <div class="icon live-icon">👤</div>
+          <h4>Webcam Liveness</h4>
+          <p>Blink & head movement</p>
         </div>
+
+        <!-- Final Fraud Score -->
+        <div class="tool-card final-card"
+            onclick="window.location='{{ url_for('risk.final_risk') }}'">
+          <div class="icon final-icon">📈</div>
+          <h4>Final Fraud Score</h4>
+          <p>Combined risk assessment</p>
+        </div>
+
       </div>
+
+
     </div>
 
     <!-- Status Cards -->
@@ -665,40 +709,53 @@
         </div>
       </div>
     </div>
+    <div class="action-item" onclick="window.location='{{ url_for('risk.final_risk') }}'">
+  <div class="action-icon">📊</div>
+  <div class="action-content">
+    <h4>Final Fraud Score</h4>
+    <p>View combined risk assessment</p>
+  </div>
+</div>
+
 
     <!-- Quick Actions -->
     <div class="quick-actions">
       <h2 class="section-title">Quick Actions</h2>
-      <div class="actions-grid">
-        <div class="action-item" onclick="window.location='{{ url_for('url.check_url') }}'">
-          <div class="action-icon">🔗</div>
-          <div class="action-content">
-            <h4>Check New URL</h4>
-            <p>Paste and analyze loan portal</p>
-          </div>
-        </div>
-        <div class="action-item" onclick="window.location='{{ url_for('kyc.upload_kyc') }}'">
-          <div class="action-icon">📄</div>
-          <div class="action-content">
-            <h4>Upload Documents</h4>
-            <p>Add KYC for verification</p>
-          </div>
-        </div>
-        <div class="action-item" onclick="window.location='{{ url_for('face.upload_reference') }}'">
-          <div class="action-icon">📸</div>
-          <div class="action-content">
-            <h4>Take Selfie</h4>
-            <p>Verify identity with photo</p>
-          </div>
-        </div>
-        <div class="action-item" onclick="window.open('/admin', '_blank')">
-          <div class="action-icon">⚙️</div>
-          <div class="action-content">
-            <h4>Admin Panel</h4>
-            <p>View analytics & settings</p>
-          </div>
-        </div>
-      </div>
+     <div class="actions-grid">
+
+  <!-- URL CHECK -->
+  <div class="action-item"
+       onclick="window.location='{{ url_for('url.check_url') }}'">
+    <div class="action-icon">🔗</div>
+    <div class="action-content">
+      <h4>Check New URL</h4>
+      <p>Paste and analyze loan portal</p>
+    </div>
+  </div>
+
+  <!-- KYC UPLOAD -->
+  <div class="action-item"
+       onclick="window.location='{{ url_for('kyc.upload_kyc') }}'">
+    <div class="action-icon">📄</div>
+    <div class="action-content">
+      <h4>Upload Documents</h4>
+      <p>Add KYC for verification</p>
+    </div>
+  </div>
+
+  <!-- CREDIT ANALYSIS -->
+  <div class="action-item"
+       onclick="window.location='{{ url_for('credit.credit_predict') }}'">
+    <div class="action-icon">💳</div>
+    <div class="action-content">
+      <h4>Credit Analysis</h4>
+      <p>Evaluate loan eligibility</p>
+    </div>
+  </div>
+
+</div>
+
+
     </div>
 
     <!-- Risk Indicator -->
@@ -768,3 +825,12 @@
   }
 </script>
 {% endblock %}
+{% if session.get("user_role") == "admin" %}
+<div class="tool-card admin-card"
+     onclick="window.location='{{ url_for('admin.admin_home') }}'">
+    <div class="tool-icon">🛡️</div>
+    <h4>Admin Panel</h4>
+    <p>Manage users and system</p>
+</div>
+{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

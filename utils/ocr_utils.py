@@ -1,11 +1,14 @@
 import pytesseract
 from PIL import Image
-import re
+import os
 
-def extract_text_from_image(path):
-    try:
-        img = Image.open(path)
-        text = pytesseract.image_to_string(img, lang='eng')
-        return text
-    except Exception as e:
-        return str(e)
+# 🔴 IMPORTANT: SET TESSERACT PATH (Windows)
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+def extract_text_from_image(img_path):
+    if not os.path.exists(img_path):
+        return ""
+
+    img = Image.open(img_path)
+    text = pytesseract.image_to_string(img)
+    return text.strip()

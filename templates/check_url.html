@@ -1,15 +1,56 @@
-{% extends "base.html" %}
-{% block title %}Loan URL Check — FraudLoanAI{% endblock %}
-{% block content %}
-<div class="card" style="max-width:800px;margin:auto">
-  <h2>Loan URL Fraud Detection</h2>
-  <p class="muted">Paste the loan portal URL you want to verify. The system will analyze domain features and ML model output.</p>
-  <form method="POST" action="{{ url_for('url.check_url') }}">
-    <label>Loan URL</label>
-    <input name="loan_url" type="url" placeholder="https://example-loan.com/apply" required>
-    <button type="submit" class="btn" style="margin-top:8px">Analyze URL</button>
-  </form>
-  <hr style="margin:18px 0">
-  <p class="muted small">Tip: you can omit the protocol — both http/https are supported.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan URL Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/url_check.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Loan URL Fraud Detection</h1>
+    <p class="subtitle">AI-based detection of fraudulent loan websites</p>
+
+    <form method="post">
+        <input
+            type="url"
+            name="loan_url"
+            placeholder="Enter loan website URL"
+            required
+        >
+        <button type="submit">Check URL Risk</button>
+    </form>
+
+    {% if risk_score is defined %}
+        <div class="result-box
+            {% if risk_score < 10 %} success
+            {% elif risk_score > 80 %} danger
+            {% else %} warning
+            {% endif %}
+        ">
+
+            <h2>{{ result }}</h2>
+            <p><strong>Checked URL:</strong> {{ checked_url }}</p>
+            <p class="score">Risk Score: {{ risk_score }}%</p>
+
+            <ul>
+                {% for reason in reasons %}
+                    <li>{{ reason }}</li>
+                {% endfor %}
+            </ul>
+
+            {% if risk_score < 10 %}
+                <p class="message">✅ This loan website is considered SAFE</p>
+            {% elif risk_score > 80 %}
+                <p class="message">❌ HIGH RISK – Likely Fraudulent Loan Website</p>
+            {% else %}
+                <p class="message">⚠️ Moderate Risk – Proceed with caution</p>
+            {% endif %}
+
+        </div>
+    {% endif %}
 </div>
-{% endblock %}
+
+</body>
+</html>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

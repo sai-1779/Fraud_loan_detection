@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Credit Risk Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/credit_result.css') }}">
+</head>
+<body>
+
+<!-- TOP NAVBAR -->
+<header class="navbar">
+    <div class="brand">
+        <div class="logo">F</div>
+        <div>
+            <h2>FraudLoanAI</h2>
+            <p>AI-Driven Fraud Detection</p>
+        </div>
+    </div>
+
+    <div class="user">
+        <div class="avatar">{{ session.email[0]|upper }}</div>
+        <span>{{ session.email }}</span>
+        <a href="{{ url_for('auth.logout') }}" class="logout">Logout</a>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+    <div class="result-card">
+
+        <h1>Credit Risk Assessment</h1>
+
+        <div class="status low">
+            <span>Status</span>
+            <strong>LOW RISK</strong>
+        </div>
+
+        <div class="score">
+            <span>Credit Risk Score</span>
+            <h2>{{ risk_score }} <small>/ 100</small></h2>
+        </div>
+
+        <div class="explanation">
+            <h3>Explanation</h3>
+            <p>Applicant appears creditworthy based on income, credit score and risk indicators.</p>
+        </div>
+
+        <div class="actions">
+            <a href="{{ url_for('credit.credit_page') }}" class="btn primary">
+                🔄 Check Another Applicant
+            </a>
+            <a href="{{ url_for('auth.dashboard') }}" class="btn secondary">
+                ⬅ Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    © 2025 FraudLoanAI — Built for Project & Research
+</footer>
+
+</body>
+</html>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

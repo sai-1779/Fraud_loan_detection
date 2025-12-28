@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}URL Analysis Result{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:800px;margin:auto">
+
+  <h2>🔗 Loan URL Analysis Result</h2>
+
+  <p><strong>Checked URL:</strong></p>
+  <div class="muted">{{ loan_url }}</div>
+
+  <hr>
+
+  {% if is_fraud %}
+    <h3 style="color:#d9534f">❌ FRAUD RISK DETECTED</h3>
+  {% else %}
+    <h3 style="color:#28a745">✅ URL APPEARS SAFE</h3>
+  {% endif %}
+
+  <p><strong>Risk Score:</strong> {{ risk_score }} / 100</p>
+
+  <h4>Reasons:</h4>
+  <ul>
+    {% for r in reasons %}
+      <li>{{ r }}</li>
+    {% endfor %}
+    {% if reasons|length == 0 %}
+      <li>No suspicious patterns detected</li>
+    {% endif %}
+  </ul>
+
+  <div style="margin-top:20px">
+    <a href="{{ url_for('url.check_url') }}" class="btn">🔁 Check Another URL</a>
+    <a href="{{ url_for('auth.dashboard') }}" class="btn btn-outline">⬅ Back to Dashboard</a>
+  </div>
+
+</div>
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

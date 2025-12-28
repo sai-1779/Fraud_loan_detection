@@ -19,3 +19,132 @@ table{width:100%;border-collapse:collapse}
 th,td{padding:10px;border-bottom:1px solid #eef3f8;text-align:left}
 .muted{color:var(--muted)}
 .small{font-size:0.9rem}
+.result-box {
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.result-box.safe {
+  background: #e8f7ef;
+  border-left: 6px solid #22c55e;
+}
+
+.result-box.danger {
+  background: #fdecea;
+  border-left: 6px solid #ef4444;
+}
+
+.risk-meter {
+  width: 100%;
+  height: 14px;
+  background: #ddd;
+  border-radius: 7px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.risk-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #facc15, #ef4444);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.tool-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 6px solid transparent;
+}
+
+.tool-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.icon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+}
+
+/* URL */
+.url-card { border-left-color: #0d6efd; }
+.url-icon { background: #0d6efd; }
+
+/* KYC */
+.kyc-card { border-left-color: #20c997; }
+.kyc-icon { background: #20c997; }
+
+/* Credit */
+.credit-card { border-left-color: #6610f2; }
+.credit-icon { background: #6610f2; }
+
+/* Forgery */
+.forgery-card { border-left-color: #dc3545; }
+.forgery-icon { background: #dc3545; }
+
+/* Webcam */
+.live-card { border-left-color: #fd7e14; }
+.live-icon { background: #fd7e14; }
+
+/* Final Score */
+.final-card { border-left-color: #198754; }
+.final-icon { background: #198754; }
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #1e3c72;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.card {
+    background: white;
+    width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #1e3c72;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}

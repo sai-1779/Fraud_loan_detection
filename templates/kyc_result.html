@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="kyc-container">
+    <div class="kyc-card">
+
+        <!-- Status Header -->
+        <div class="kyc-header {{ 'success' if status == 'PASSED' else 'failed' }}">
+            <h2>KYC Verification Result</h2>
+            <span class="status-badge">
+                {{ status }}
+            </span>
+        </div>
+
+        <!-- Image + Details -->
+        <div class="kyc-body">
+            <div class="kyc-image">
+                <img src="{{ image_url }}" alt="Uploaded KYC Document">
+            </div>
+
+            <div class="kyc-details">
+                <h4>Document Analysis</h4>
+
+                <p>
+                    <strong>Verification Status:</strong>
+                    <span class="{{ 'text-success' if status == 'PASSED' else 'text-danger' }}">
+                        {{ status }}
+                    </span>
+                </p>
+                <p><strong>KYC Risk Score:</strong> {{ risk_score }} / 100</p>
+
+                <p><strong>Reason:</strong></p>
+                <div class="reason-box">
+                    {{ reason }}
+                </div>
+
+                <p><strong>Extracted Text (OCR):</strong></p>
+                <div class="ocr-box">
+                    <pre>{{ extracted_text }}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="kyc-actions">
+            <a href="{{ url_for('auth.dashboard') }}" class="btn btn-primary">
+                ⬅ Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<style>
+.kyc-container {
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.kyc-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.kyc-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+}
+
+.kyc-header.success {
+    background: linear-gradient(135deg, #28a745, #218838);
+}
+
+.kyc-header.failed {
+    background: linear-gradient(135deg, #dc3545, #b02a37);
+}
+
+.status-badge {
+    background: rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.kyc-body {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+    padding: 25px;
+}
+
+.kyc-image img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+.kyc-details h4 {
+    margin-bottom: 15px;
+}
+
+.reason-box,
+.ocr-box {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+}
+
+.ocr-box {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.text-success {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.text-danger {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.kyc-actions {
+    padding: 20px;
+    text-align: right;
+    border-top: 1px solid #eee;
+}
+</style>
+{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/common.css') }}">

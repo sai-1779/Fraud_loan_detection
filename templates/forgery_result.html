@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Forgery Analysis Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/forgery.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Forgery Analysis Result</h1>
+
+    <div class="result
+        {% if risk_score < 10 %} success
+        {% elif risk_score > 80 %} danger
+        {% else %} warning
+        {% endif %}
+    ">
+
+        <h2>Risk Score: {{ risk_score }}%</h2>
+
+        {% if image_url %}
+            <img src="{{ image_url }}" class="preview">
+        {% endif %}
+
+        <ul>
+            {% for reason in reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+        {% if risk_score < 10 %}
+            <p>✅ Document appears genuine</p>
+        {% elif risk_score > 80 %}
+            <p>❌ HIGH RISK – Document likely forged</p>
+        {% else %}
+            <p>⚠️ Moderate Risk – Manual verification recommended</p>
+        {% endif %}
+
+    </div>
+
+    <a href="{{ url_for('forgery.upload_forgery') }}" class="back">
+        🔄 Check Another Document
+    </a>
+    <div style="margin-top: 30px; text-align: right;">
+    <a href="{{ url_for('auth.dashboard') }}" class="btn btn-primary">
+        ⬅ Back to Dashboard
+    </a>
+    </div>
+
+</div>
+
+
+
+</body>
+</html>
